@@ -1,0 +1,30 @@
+# Konfigurasi sumber data untuk build_dataset.py
+# Label akhir dataset: 1 = phishing, 0 = legitimate.
+
+sources:
+  phiusiil:
+    enabled: true
+    path: data/raw/phiusiil/PhiUSIIL_Phishing_URL_Dataset.csv
+    encoding: utf-8-sig          # file memiliki BOM
+    url_column: URL
+    label_column: label
+    # Pemetaan label SUMBER -> label AKHIR.
+    # Di sumber: 0 = phishing, 1 = legitimate.
+    # Di dataset akhir: 1 = phishing, 0 = legitimate.
+    label_map:
+      0: 1   # phishing  -> 1
+      1: 0   # legitimate -> 0
+    source_name: phiusiil
+    # Catatan: kolom lain (55 total) berasal dari ISI HALAMAN, bukan string URL,
+    # sehingga diabaikan agar evaluasi murni berbasis URL.
+
+  tranco:
+    # Opsional. Hanya dipakai bila file ada. Saat ini TIDAK tersedia.
+    enabled: false
+    path: data/raw/tranco/tranco.csv
+    # Ambil hanya domain berakhiran .id (termasuk co.id, go.id, ac.id, web.id).
+    id_suffixes:
+      - .id
+    url_template: "https://{domain}"
+    label: 0                     # semua legitimate
+    source_name: tranco

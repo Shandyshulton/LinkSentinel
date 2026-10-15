@@ -21,6 +21,9 @@ Thumbs.db
 evaluation/.venv/
 evaluation/data/raw/
 evaluation/data/*.csv
+# File error prediksi bisa besar (mengandung URL) -> jangan di-commit.
+evaluation/results/*_errors.csv
+# Catatan: results/*.json, SOURCES.md, dan TEST_LOCK.md TETAP di-track.
 
 # Kredensial Kaggle (jangan pernah di-commit)
 access_token

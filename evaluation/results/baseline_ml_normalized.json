@@ -1,0 +1,86 @@
+{
+  "engine": "ml_baseline",
+  "variant": "normalized",
+  "models": {
+    "logistic_regression": {
+      "overall": {
+        "n": 40208,
+        "TP": 15235,
+        "FP": 932,
+        "TN": 19172,
+        "FN": 4869,
+        "accuracy": 0.8557,
+        "precision": 0.9424,
+        "recall": 0.7578,
+        "f1": 0.8401,
+        "fpr": 0.0464
+      },
+      "by_is_indonesian": {
+        "indonesian": {
+          "n": 156,
+          "TP": 102,
+          "FP": 0,
+          "TN": 39,
+          "FN": 15,
+          "accuracy": 0.9038,
+          "precision": 1.0,
+          "recall": 0.8718,
+          "f1": 0.9315,
+          "fpr": 0.0
+        },
+        "non_indonesian": {
+          "n": 40052,
+          "TP": 15133,
+          "FP": 932,
+          "TN": 19133,
+          "FN": 4854,
+          "accuracy": 0.8555,
+          "precision": 0.942,
+          "recall": 0.7571,
+          "f1": 0.8395,
+          "fpr": 0.0464
+        }
+      }
+    },
+    "random_forest": {
+      "overall": {
+        "n": 40208,
+        "TP": 15210,
+        "FP": 687,
+        "TN": 19417,
+        "FN": 4894,
+        "accuracy": 0.8612,
+        "precision": 0.9568,
+        "recall": 0.7566,
+        "f1": 0.845,
+        "fpr": 0.0342
+      },
+      "by_is_indonesian": {
+        "indonesian": {
+          "n": 156,
+          "TP": 98,
+          "FP": 1,
+          "TN": 38,
+          "FN": 19,
+          "accuracy": 0.8718,
+          "precision": 0.9899,
+          "recall": 0.8376,
+          "f1": 0.9074,
+          "fpr": 0.0256
+        },
+        "non_indonesian": {
+          "n": 40052,
+          "TP": 15112,
+          "FP": 686,
+          "TN": 19379,
+          "FN": 4875,
+          "accuracy": 0.8612,
+          "precision": 0.9566,
+          "recall": 0.7561,
+          "f1": 0.8446,
+          "fpr": 0.0342
+        }
+      }
+    }
+  }
+}

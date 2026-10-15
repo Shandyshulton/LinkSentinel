@@ -1,0 +1,46 @@
+{
+  "run": "baseline_rules_train_raw",
+  "engine": "rules",
+  "split": "train",
+  "variant": "raw",
+  "threshold": 2,
+  "disabled_rules": [],
+  "overall": {
+    "n": 160832,
+    "TP": 19012,
+    "FP": 51,
+    "TN": 80365,
+    "FN": 61404,
+    "accuracy": 0.6179,
+    "precision": 0.9973,
+    "recall": 0.2364,
+    "f1": 0.3822,
+    "fpr": 0.0006
+  },
+  "by_is_indonesian": {
+    "indonesian": {
+      "n": 623,
+      "TP": 175,
+      "FP": 0,
+      "TN": 156,
+      "FN": 292,
+      "accuracy": 0.5313,
+      "precision": 1.0,
+      "recall": 0.3747,
+      "f1": 0.5452,
+      "fpr": 0.0
+    },
+    "non_indonesian": {
+      "n": 160209,
+      "TP": 18837,
+      "FP": 51,
+      "TN": 80209,
+      "FN": 61112,
+      "accuracy": 0.6182,
+      "precision": 0.9973,
+      "recall": 0.2356,
+      "f1": 0.3812,
+      "fpr": 0.0006
+    }
+  }
+}

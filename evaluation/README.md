@@ -54,11 +54,33 @@ Daftar di `requirements.txt`:
 
 ## Urutan menjalankan skrip
 
-Belum ada skrip pada fase ini (Fase 0 hanya setup lingkungan). Urutan rencana
-akan ditambahkan seiring skrip dibuat, kira-kira:
+Jalankan dari folder `evaluation/` (venv aktif atau panggil interpreter langsung).
 
-1. `build_dataset.py` — menyiapkan fitur dari data mentah (belum dibuat)
-2. _(menyusul)_
+1. **`build_dataset.py`** — membangun `data/dataset.csv`, split
+   `train.csv`/`test.csv`, varian `*_normalized.csv`, dan mengunci test set
+   (`data/TEST_LOCK.md`).
+   ```powershell
+   .\.venv\Scripts\python.exe build_dataset.py            # default rasio 1:1, seed 42
+   ```
+
+2. **`evaluate.py`** — mengevaluasi mesin aturan (detector produksi) pada split
+   & varian pilihan. Hasil ke `results/<nama>.json` (+ `_errors.csv`).
+   ```powershell
+   .\.venv\Scripts\python.exe evaluate.py --split test --variant raw
+   .\.venv\Scripts\python.exe evaluate.py --split test --variant normalized
+   # Ablation (mematikan satu aturan, mis. HTTPS) — hanya untuk analisis:
+   .\.venv\Scripts\python.exe evaluate.py --split test --variant raw --disable-rule https
+   ```
+
+3. **`train_baseline.py`** — melatih Logistic Regression & Random Forest dari
+   fitur string URL, untuk kedua varian. Hasil ke `results/baseline_ml_*.json`.
+   ```powershell
+   .\.venv\Scripts\python.exe train_baseline.py
+   ```
+
+> Catatan ablation: `evaluate.py` tidak pernah mengubah `detector.py`. Untuk
+> mode default ia memakai `detector.analyze` langsung; untuk `--disable-rule`
+> ia memakai salinan logika skor yang diverifikasi identik dengan detector.
 
 ## Dataset
 
@@ -73,12 +95,15 @@ data hanya untuk riset/evaluasi, bukan untuk dipakai pada produk komersial.
 
 ### Unduh ulang (bila diperlukan)
 
-Memerlukan Kaggle CLI terpasang & terautentikasi (token `kaggle.json` sudah
-diatur di luar repo):
+Memerlukan Kaggle CLI (terpasang di Python global) & terautentikasi. Token
+berada di `~/.kaggle/access_token` (bukan `kaggle.json`) dan **tidak** di repo.
 
 ```bash
-kaggle datasets download -d ndarvind/phiusiil-phishing-url-dataset -p data/raw/phiusiil --unzip
+python -m kaggle datasets download -d ndarvind/phiusiil-phishing-url-dataset -p data/raw/phiusiil --unzip
 ```
+
+> Jangan menyentuh/menyalin token ke dalam repo. Dataset sudah ada secara lokal,
+> jadi langkah ini hanya diperlukan bila data hilang.
 
 ## Catatan git
 
@@ -86,6 +111,9 @@ Yang **diabaikan** (lihat `.gitignore` root):
 
 - `evaluation/.venv/` — virtual environment
 - `evaluation/data/raw/` — data mentah (termasuk CSV dataset)
-- `kaggle.json`, `access_token`, `.env` — kredensial
+- `evaluation/data/*.csv` — dataset turunan (dataset/train/test + varian)
+- `evaluation/results/*_errors.csv` — file error (bisa besar, memuat URL)
+- `access_token`, `kaggle.json`, `.env` — kredensial
 
-Yang **ikut di-track**: `requirements.txt` dan `README.md` ini.
+Yang **ikut di-track**: `requirements.txt`, `sources.yaml`, skrip `*.py`,
+`README.md`, `data/SOURCES.md`, `data/TEST_LOCK.md`, dan `results/*.json`.

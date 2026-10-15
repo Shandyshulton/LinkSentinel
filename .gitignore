@@ -16,3 +16,12 @@ Thumbs.db
 # Env (jaga-jaga bila ada di root)
 .env
 .env.local
+
+# Riset / evaluasi (tidak ikut deploy)
+evaluation/.venv/
+evaluation/data/raw/
+evaluation/data/*.csv
+
+# Kredensial Kaggle (jangan pernah di-commit)
+access_token
+kaggle.json

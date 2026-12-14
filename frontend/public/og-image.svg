@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F6F1E7" />
+  <line x1="0" y1="88" x2="1200" y2="88" stroke="#D6CCBA" stroke-width="1" />
+  <line x1="0" y1="542" x2="1200" y2="542" stroke="#D6CCBA" stroke-width="1" />
+
+  <!-- Top bar brand -->
+  <rect x="80" y="26" width="36" height="36" rx="8" fill="#D94E28" stroke="#1C1917" stroke-width="1.5" />
+  <path
+    d="M98 53s7-3.5 7-8.75v-6.125L98 35.5l-7 2.625V44.25C91 49.5 98 53 98 53Z"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="m95 44.25 2 2 4-4"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <text x="130" y="51" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#09090B" letter-spacing="-0.02em">LinkSentinel</text>
+  <text x="1120" y="50" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="500" fill="#71717A">ZERO-LOGIN URL INSPECTION</text>
+
+  <!-- Main editorial headline -->
+  <text x="80" y="195" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="52" font-weight="700" fill="#09090B" letter-spacing="-0.025em">Inspeksi Tautan Sebelum</text>
+  <text x="80" y="258" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="52" font-weight="700" fill="#09090B" letter-spacing="-0.025em">Anda Membukanya.</text>
+  <text x="80" y="314" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#52525B">Deteksi phishing berlapis tanpa membuka halaman tujuan maupun melacak pengguna.</text>
+
+  <!-- 4 Inspection Layer Cards -->
+  <rect x="80" y="370" width="248" height="112" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+  <circle cx="104" cy="402" r="5" fill="#047857" />
+  <text x="118" y="407" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600" fill="#047857">LAPISAN 01</text>
+  <text x="104" y="446" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#09090B">Heuristik Leksikal</text>
+
+  <rect x="344" y="370" width="248" height="112" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+  <circle cx="368" cy="402" r="5" fill="#047857" />
+  <text x="382" y="407" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600" fill="#047857">LAPISAN 02</text>
+  <text x="368" y="446" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#09090B">Model ML 18-Fitur</text>
+
+  <rect x="608" y="370" width="248" height="112" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+  <circle cx="632" cy="402" r="5" fill="#047857" />
+  <text x="646" y="407" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600" fill="#047857">LAPISAN 03</text>
+  <text x="632" y="446" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#09090B">Google Safe Browsing</text>
+
+  <rect x="872" y="370" width="248" height="112" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+  <circle cx="896" cy="402" r="5" fill="#047857" />
+  <text x="910" y="407" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600" fill="#047857">LAPISAN 04</text>
+  <text x="896" y="446" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#09090B">Safe Unshortener</text>
+
+  <!-- Footer -->
+  <text x="80" y="584" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="500" fill="#71717A">linksentinel.vercel.app</text>
+  <text x="1120" y="584" text-anchor="end" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15" font-weight="500" fill="#71717A">Gratis · Tanpa Login · Bahasa Indonesia</text>
+</svg>

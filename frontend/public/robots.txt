@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /result/
+Disallow: /checking
+
+# Sesuaikan URL sitemap di bawah jika menggunakan custom domain.
+Sitemap: https://linksentinel.vercel.app/sitemap.xml

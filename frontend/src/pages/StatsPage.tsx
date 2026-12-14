@@ -4,6 +4,7 @@ import { Screen } from "../components/Screen";
 import { PageHeader } from "../components/PageHeader";
 import { Button } from "../components/Button";
 import { api } from "../api/client";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import type { RiskLevel, Stats } from "../types";
 import { RISK_META } from "../lib/risk";
 import styles from "./StatsPage.module.css";
@@ -11,6 +12,11 @@ import styles from "./StatsPage.module.css";
 const ORDER: RiskLevel[] = ["low", "suspicious", "high"];
 
 export function StatsPage() {
+  useDocumentTitle(
+    "Statistik Deteksi | LinkSentinel",
+    "Ringkasan distribusi tingkat risiko dan total pemeriksaan URL di perangkat Anda.",
+  );
+
   const navigate = useNavigate();
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -35,10 +41,10 @@ export function StatsPage() {
       <PageHeader title="Statistik" />
 
       <div className={styles.body}>
-        <div className={styles.rangeSelect}>
-          <span>Semua waktu</span>
+        <div className={styles.rangeHead}>
+          <span className={styles.rangeOverline}>RINGKASAN AKTIVITAS · SEMUA WAKTU</span>
+          <p className={styles.rangeMeta}>Berdasarkan seluruh riwayat pemeriksaan perangkat</p>
         </div>
-        <p className={styles.rangeMeta}>Berdasarkan seluruh riwayat pemeriksaan</p>
 
         <div className={styles.cards}>
           <div className={styles.card}>

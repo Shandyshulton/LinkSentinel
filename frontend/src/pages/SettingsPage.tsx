@@ -4,6 +4,7 @@ import { PageHeader } from "../components/PageHeader";
 import { Button } from "../components/Button";
 import { Toggle } from "../components/Toggle";
 import { api } from "../api/client";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import type { Settings } from "../types";
 import styles from "./SettingsPage.module.css";
 
@@ -48,6 +49,11 @@ const FAQS: { q: string; a: string }[] = [
 ];
 
 export function SettingsPage() {
+  useDocumentTitle(
+    "Pengaturan | LinkSentinel",
+    "Kelola preferensi pemeriksaan, penyimpanan riwayat, dan informasi privasi LinkSentinel.",
+  );
+
   const [settings, setSettings] = useState<Settings | null>(null);
   const [clearing, setClearing] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -152,9 +158,10 @@ export function SettingsPage() {
         <div className={styles.about}>
           <h2 className={styles.aboutTitle}>Tentang LinkSentinel</h2>
           <p className={styles.aboutLine}>Versi 1.0 · Bahasa Indonesia</p>
-          <a className={styles.aboutLink} href="#" onClick={(e) => e.preventDefault()}>
-            Kebijakan privasi →
-          </a>
+          <p className={styles.aboutPrivacy}>
+            LinkSentinel bekerja tanpa login dan hanya menganalisis alamat URL
+            tanpa membuka halaman tujuan di perangkat Anda.
+          </p>
           <p className={styles.aboutDisclaimer}>
             Penilaian membantu mengenali indikasi phishing, bukan menjamin
             keamanan URL.

@@ -1,21 +1,36 @@
 .body {
   flex: 1;
-  padding: 20px;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 20px 16px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@media (min-width: 768px) {
+  .body {
+    padding: 24px 24px 40px;
+  }
 }
 
 .section {
+  padding: 18px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 .sectionTitle {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--color-text-strong);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
@@ -86,10 +101,10 @@
   color: var(--color-text-secondary);
 }
 
-.aboutLink {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-primary);
+.aboutPrivacy {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
 .aboutDisclaimer {

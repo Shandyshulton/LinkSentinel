@@ -1,171 +1,369 @@
-.body {
-  flex: 1;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.mobileHeader {
+  display: block;
 }
 
-.intro {
-  font-size: 15px;
+.page {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@media (min-width: 768px) {
+  .mobileHeader {
+    display: none;
+  }
+
+  .page {
+    padding: 40px 24px 48px;
+    gap: 36px;
+  }
+}
+
+/* Zona Atas: Hero Command Zone (rata kiri) */
+.commandZone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.heroTitle {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.15;
+  max-width: 720px;
+}
+
+.heroSub {
+  font-size: 14.5px;
   color: var(--color-text-secondary);
+  max-width: 680px;
   line-height: 1.5;
 }
 
-.field {
+.commandBar {
+  width: 100%;
+  max-width: 820px;
+  margin-top: 6px;
+  min-height: 52px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-retro);
+  padding: 4px;
+  gap: 4px;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
 }
 
-.label {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-text-strong);
+.commandBar:focus-within {
+  border-color: var(--border-focus);
+}
+
+.srLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.commandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px 0 10px;
+  flex-shrink: 0;
 }
 
 .input {
-  height: 52px;
-  padding: 0 16px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  font-size: 15px;
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
   color: var(--color-text-strong);
-  background: var(--color-bg);
-  transition: border-color 0.15s;
 }
 
 .input::placeholder {
+  font-family: var(--font-sans);
   color: var(--color-text-muted);
 }
 
 .input:focus {
   outline: none;
-  border-color: var(--color-primary);
 }
 
-.input.locked {
-  background: var(--color-surface-alt);
+.pasteBtn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
   color: var(--color-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
 }
 
-.hint {
-  font-size: 13px;
-  color: var(--color-text-muted);
+.pasteBtn:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text-strong);
+}
+
+.submitBtn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  border: 1.5px solid var(--border-strong);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 150ms ease-out;
+}
+
+.submitBtn:hover {
+  background: var(--color-primary-hover);
+}
+
+.submitBtn:active {
+  background: var(--color-primary-active);
+}
+
+@media (max-width: 520px) {
+  .commandBar {
+    flex-wrap: wrap;
+    padding: 6px;
+  }
+
+  .submitBtn {
+    width: 100%;
+    height: 40px;
+  }
 }
 
 .error {
   font-size: 13px;
+  font-weight: 600;
   color: var(--color-high);
+}
+
+.exampleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.examplePrefix {
   font-weight: 500;
 }
 
-.actions {
+.exampleItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exampleSep {
+  color: var(--color-text-muted);
+}
+
+.exampleLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 85, 255, 0.35);
+}
+
+.exampleLink:hover {
+  text-decoration-color: var(--color-link);
+}
+
+/* Zona Bawah: Grid Asimetris 1.55fr 1fr */
+.splitGrid {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
 }
 
-/* Panel statistik ringkas (home dengan riwayat) */
-.statPanel {
+@media (min-width: 768px) {
+  .splitGrid {
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+  }
+}
+
+.activityPanel,
+.telemetryPanel,
+.layersPanel {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.panelHead {
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
-  gap: 16px;
-  padding: 16px;
-  background: var(--color-surface-alt);
-  border-radius: var(--radius-md);
+  align-items: center;
+  justify-content: space-between;
 }
 
-.statItem {
-  flex: 1;
+.panelTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
-.statNum {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--color-text-strong);
+.seeAll {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-link);
 }
 
-.statLabel {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  margin-top: 2px;
+.rowList {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Blok "belum ada pemeriksaan" (empty state) */
-.emptyCard {
-  padding: 16px;
-  background: var(--color-surface-alt);
-  border-radius: var(--radius-md);
+.emptyState {
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
 .emptyTitle {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-text-strong);
 }
 
-.emptyText {
-  font-size: 14px;
+.emptyDesc {
+  font-size: 13px;
   color: var(--color-text-secondary);
   line-height: 1.5;
 }
 
-.emptyMuted {
-  font-size: 13px;
-  color: var(--color-text-muted);
+.telemetryCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Daftar terakhir diperiksa */
-.recentHead {
+.metricRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.metricCell {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metricCell + .metricCell {
+  border-left: 1px solid var(--color-border);
+}
+
+.metricLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.metricValue {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-strong);
+  line-height: 1;
+}
+
+.layersPanel .panelTitle {
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.layerList {
+  list-style: none;
+}
+
+.layerRow {
+  padding: 11px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.recentTitle {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--color-text-strong);
-}
-
-.seeAll {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
-.guide {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.guideTitle {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--color-text-strong);
-}
-
-.guideList {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.guideList li {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  line-height: 1.5;
-}
-
-.disclaimer {
-  margin-top: auto;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-surface-alt);
   font-size: 13px;
-  color: var(--color-text-muted);
-  line-height: 1.5;
+}
+
+.layerRow:last-child {
+  border-bottom: none;
+}
+
+.layerName {
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.layerStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-low);
+}
+
+.activeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-low);
+}
+
+.skeleton {
+  height: 160px;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-alt) 25%,
+    var(--color-surface) 50%,
+    var(--color-surface-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
 }

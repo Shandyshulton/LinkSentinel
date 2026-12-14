@@ -4,6 +4,7 @@ import { Screen } from "../components/Screen";
 import { PageHeader } from "../components/PageHeader";
 import { Button } from "../components/Button";
 import { api, ApiError } from "../api/client";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import styles from "./CheckingPage.module.css";
 
 interface LocationState {
@@ -25,6 +26,10 @@ const STEP_LABELS = [
 type Phase = "checking" | "invalid" | "failed";
 
 export function CheckingPage() {
+  useDocumentTitle("Memeriksa URL | LinkSentinel", undefined, {
+    robots: "noindex",
+  });
+
   const navigate = useNavigate();
   const location = useLocation();
   const url = (location.state as LocationState | null)?.url;
@@ -206,7 +211,7 @@ export function CheckingPage() {
                 : active
                   ? styles.stepActive
                   : styles.stepPending;
-              const prefix = done ? "✓" : active ? "…" : "—";
+              const prefix = done ? "✓" : active ? "…" : "-";
               const suffix = done
                 ? "Selesai"
                 : active

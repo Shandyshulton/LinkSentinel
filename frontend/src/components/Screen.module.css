@@ -4,3 +4,13 @@
   display: flex;
   flex-direction: column;
 }
+
+.withNav {
+  padding-bottom: 68px;
+}
+
+@media (min-width: 768px) {
+  .withNav {
+    padding-bottom: 0;
+  }
+}

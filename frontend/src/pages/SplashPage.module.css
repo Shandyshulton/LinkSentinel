@@ -1,8 +1,11 @@
 .wrap {
   flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 28px;
+  padding: 24px 24px 32px;
 }
 
 .center {
@@ -15,24 +18,24 @@
 }
 
 .logo {
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background: var(--color-primary);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-primary);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-retro);
   color: #ffffff;
-  font-size: 26px;
-  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: -0.02em;
 }
 
 .title {
-  font-size: 30px;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
   font-weight: 700;
-  color: var(--color-text-strong);
-  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 .tagline {

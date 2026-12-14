@@ -4,6 +4,7 @@ import { PageHeader } from "../components/PageHeader";
 import { HistoryRow } from "../components/HistoryRow";
 import { SearchIcon } from "../components/Icons";
 import { api } from "../api/client";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import type { Check } from "../types";
 import styles from "./HistoryPage.module.css";
 
@@ -19,6 +20,11 @@ const BASE_FILTERS: { key: FilterKey; label: string }[] = [
 const FAILED_FILTER = { key: "failed" as FilterKey, label: "Gagal" };
 
 export function HistoryPage() {
+  useDocumentTitle(
+    "Riwayat Pemeriksaan | LinkSentinel",
+    "Daftar riwayat pemeriksaan tautan dan status risiko yang tersimpan di perangkat Anda.",
+  );
+
   const [all, setAll] = useState<Check[]>([]);
   const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
@@ -105,17 +111,28 @@ export function HistoryPage() {
           <span className={styles.sort}>Terbaru ↓</span>
         </div>
 
-        <div className={styles.list}>
+        <div className={styles.listPanel}>
           {loading ? (
-            <div className={styles.empty}>Memuat…</div>
+            <div className={styles.empty}>Memuat riwayat pemeriksaan…</div>
           ) : filtered.length === 0 ? (
             <div className={styles.empty}>
-              {all.length === 0
-                ? "Belum ada pemeriksaan."
-                : "Tidak ada entri yang cocok."}
+              <p className={styles.emptyTitle}>
+                {all.length === 0
+                  ? "Belum ada riwayat pemeriksaan"
+                  : "Tidak ada entri yang cocok"}
+              </p>
+              <p className={styles.emptyDesc}>
+                {all.length === 0
+                  ? "Periksa URL dari halaman Beranda untuk mulai mencatat hasil."
+                  : "Ubah kata kunci pencarian atau pilih filter risiko lain."}
+              </p>
             </div>
           ) : (
-            filtered.map((c) => <HistoryRow key={c.id} check={c} />)
+            <div className={styles.list}>
+              {filtered.map((c) => (
+                <HistoryRow key={c.id} check={c} />
+              ))}
+            </div>
           )}
         </div>
 

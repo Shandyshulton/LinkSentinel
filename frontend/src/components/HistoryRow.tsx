@@ -19,15 +19,14 @@ export function HistoryRow({ check }: HistoryRowProps) {
       ? RISK_META[check.risk_level].label
       : "";
 
-  const statusColor = isFailed
+  const dotColor = isFailed
     ? "var(--color-high)"
     : check.risk_level
       ? RISK_META[check.risk_level].colorVar
-      : "var(--color-text-secondary)";
+      : "var(--color-text-muted)";
 
   const handleClick = () => {
     if (isFailed) {
-      // Entri gagal: langsung jalankan ulang pemeriksaan URL tersebut.
       navigate("/checking", { state: { url: check.url } });
     } else {
       navigate(`/result/${check.id}`);
@@ -35,16 +34,21 @@ export function HistoryRow({ check }: HistoryRowProps) {
   };
 
   return (
-    <button className={styles.row} onClick={handleClick}>
+    <button className={styles.row} onClick={handleClick} type="button">
       <div className={styles.main}>
         <span className={styles.url}>{check.url}</span>
-        <span className={styles.status} style={{ color: statusColor }}>
+        <span className={styles.status} style={{ color: dotColor }}>
+          <span
+            className={styles.dot}
+            style={{ background: dotColor }}
+            aria-hidden="true"
+          />
           {statusLabel}
         </span>
       </div>
       <div className={styles.meta}>
         <span className={styles.time}>{formatRelativeTime(check.created_at)}</span>
-        <ChevronRightIcon size={18} color="var(--color-text-muted)" />
+        <ChevronRightIcon size={16} color="var(--color-text-muted)" />
       </div>
     </button>
   );

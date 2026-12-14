@@ -133,3 +133,150 @@ export function ArrowRightIcon({ size = 16, color = "currentColor", strokeWidth 
     </svg>
   );
 }
+
+export function ShieldCheckIcon({ size = 24, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path
+        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m9 12 2 2 4-4"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ShieldAlertIcon({ size = 24, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path
+        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 8v4m0 4h.01"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ShieldDangerIcon({ size = 24, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path
+        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m14.5 9.5-5 5m0-5 5 5"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ size = 18, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+      <path
+        d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function LockIcon({ size = 18, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <rect
+        x="5"
+        y="11"
+        width="14"
+        height="10"
+        rx="2"
+        stroke={color}
+        strokeWidth={strokeWidth}
+      />
+      <path
+        d="M8 11V7a4 4 0 0 1 8 0v4"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function RadarIcon({ size = 18, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+      <circle cx="12" cy="12" r="5" stroke={color} strokeWidth={strokeWidth} />
+      <circle cx="12" cy="12" r="1.5" fill={color} />
+    </svg>
+  );
+}
+
+export function ShareIcon({ size = 18, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <circle cx="18" cy="5" r="3" stroke={color} strokeWidth={strokeWidth} />
+      <circle cx="6" cy="12" r="3" stroke={color} strokeWidth={strokeWidth} />
+      <circle cx="18" cy="19" r="3" stroke={color} strokeWidth={strokeWidth} />
+      <path
+        d="m8.6 13.5 6.8 4m0-11-6.8 4"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function ClipboardIcon({ size = 16, color = "currentColor", strokeWidth = 2 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <rect
+        x="8"
+        y="4"
+        width="8"
+        height="4"
+        rx="1"
+        stroke={color}
+        strokeWidth={strokeWidth}
+      />
+      <path
+        d="M16 6h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

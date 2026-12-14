@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Screen } from "../components/Screen";
 import { PageHeader } from "../components/PageHeader";
-import { Button } from "../components/Button";
 import { HistoryRow } from "../components/HistoryRow";
+import { ClipboardIcon, SearchIcon } from "../components/Icons";
 import { api } from "../api/client";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import type { Check, Stats } from "../types";
 import styles from "./HomePage.module.css";
 
@@ -12,8 +13,26 @@ interface LocationState {
   prefillUrl?: string;
 }
 
+const EXAMPLE_LINKS = [
+  "tokopedia.com",
+  "bit.ly/layanan30",
+  "testsafebrowsing.appspot.com",
+];
+
+const INSPECTION_LAYERS = [
+  "Heuristik Leksikal",
+  "Model ML 18-Fitur",
+  "Google Safe Browsing",
+  "Safe Unshortener",
+];
+
 export function HomePage() {
   const navigate = useNavigate();
+
+  useDocumentTitle(
+    "LinkSentinel — Inspeksi Tautan Sebelum Anda Membukanya",
+    "Inspeksi tautan mencurigakan menggunakan heuristik leksikal, model ML 18-fitur, Google Safe Browsing, dan penelusuran redirect aman.",
+  );
   const location = useLocation();
   const prefill = (location.state as LocationState | null)?.prefillUrl;
 
@@ -28,9 +47,10 @@ export function HomePage() {
     Promise.all([api.listChecks(), api.getStats()])
       .then(([checks, s]) => {
         if (!active) return;
-        setRecent(checks.slice(0, 3));
+        setRecent(checks.slice(0, 5));
         setStats(s);
       })
+      .catch(() => undefined)
       .finally(() => active && setLoading(false));
     return () => {
       active = false;
@@ -55,119 +75,161 @@ export function HomePage() {
       setError("Masukkan URL terlebih dahulu.");
       return;
     }
-    // Validasi akhir dilakukan di layar pemeriksaan (memanggil API).
     navigate("/checking", { state: { url: trimmed } });
   };
 
   const hasHistory = !loading && recent.length > 0;
-
   const resultsAvailable = stats?.results_available ?? 0;
   const totalAttempts = stats?.total_attempts ?? 0;
   const failed = stats?.failed_count ?? 0;
 
   return (
     <Screen showNav>
-      <PageHeader title="LinkSentinel" />
+      <div className={styles.mobileHeader}>
+        <PageHeader title="LinkSentinel" />
+      </div>
 
-      <div className={styles.body}>
-        <p className={styles.intro}>
-          {hasHistory
-            ? "Periksa tautan baru atau tinjau hasil pemeriksaan sebelumnya."
-            : "Punya tautan dari pesan atau email? Periksa indikasi phishing terlebih dahulu."}
-        </p>
+      <div className={styles.page}>
+        {/* Zona Atas: Hero Command Zone */}
+        <section className={styles.commandZone}>
+          <h1 className={styles.heroTitle}>
+            Inspeksi Tautan Sebelum Anda Membukanya.
+          </h1>
+          <p className={styles.heroSub}>
+            Analisis heuristik, model ML 18-fitur, dan reputasi global secara
+            instan tanpa membuka halaman maupun melacak pengguna.
+          </p>
 
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="url">
-            URL yang ingin diperiksa
-          </label>
-          <input
-            id="url"
-            className={styles.input}
-            placeholder="https://contoh.com"
-            value={url}
-            onChange={(e) => {
-              setUrl(e.target.value);
-              if (error) setError(null);
-            }}
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-          />
-          {error ? (
-            <p className={styles.error}>{error}</p>
-          ) : (
-            <p className={styles.hint}>
-              Tempel tautan lengkap. Tanpa https:// pun bisa — otomatis
-              dianggap https://.
-            </p>
-          )}
-        </div>
+          <div className={styles.commandBar}>
+            <label className={styles.srLabel} htmlFor="url">
+              URL yang ingin diperiksa
+            </label>
+            <span className={styles.commandIcon} aria-hidden="true">
+              <SearchIcon size={17} color="var(--color-text-muted)" />
+            </span>
+            <input
+              id="url"
+              className={styles.input}
+              placeholder="https://contoh.com"
+              value={url}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                if (error) setError(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleCheck();
+              }}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+            />
+            <button
+              type="button"
+              className={styles.pasteBtn}
+              onClick={handlePaste}
+              aria-label="Tempel dari papan klip"
+            >
+              <ClipboardIcon size={14} />
+              <span>Tempel</span>
+            </button>
+            <button
+              type="button"
+              className={styles.submitBtn}
+              onClick={handleCheck}
+            >
+              Periksa Tautan
+            </button>
+          </div>
 
-        <div className={styles.actions}>
-          <Button variant="secondary" onClick={handlePaste}>
-            Tempel
-          </Button>
-          <Button onClick={handleCheck}>Periksa URL</Button>
-        </div>
+          {error && <p className={styles.error}>{error}</p>}
 
-        {hasHistory ? (
-          <>
-            <div className={styles.statPanel}>
-              <div className={styles.statItem}>
-                <div className={styles.statNum}>{totalAttempts}</div>
-                <div className={styles.statLabel}>Total percobaan</div>
-              </div>
-              <div className={styles.statItem}>
-                <div className={styles.statNum}>{resultsAvailable}</div>
-                <div className={styles.statLabel}>
-                  Hasil tersedia{failed > 0 ? ` · ${failed} gagal` : ""}
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className={styles.recentHead}>
-                <h2 className={styles.recentTitle}>Terakhir diperiksa</h2>
+          <div className={styles.exampleRow}>
+            <span className={styles.examplePrefix}>Contoh uji:</span>
+            {EXAMPLE_LINKS.map((sample, idx) => (
+              <span key={sample} className={styles.exampleItem}>
+                {idx > 0 && <span className={styles.exampleSep}>·</span>}
                 <button
+                  type="button"
+                  className={styles.exampleLink}
+                  onClick={() => {
+                    setUrl(sample);
+                    setError(null);
+                  }}
+                >
+                  {sample}
+                </button>
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* Zona Bawah: Grid Asimetris 1.6fr 1fr */}
+        <section className={styles.splitGrid}>
+          <div className={styles.activityPanel}>
+            <div className={styles.panelHead}>
+              <h2 className={styles.panelTitle}>Aktivitas Pemeriksaan Terakhir</h2>
+              {hasHistory && (
+                <button
+                  type="button"
                   className={styles.seeAll}
                   onClick={() => navigate("/history")}
                 >
                   Lihat semua
                 </button>
-              </div>
-              {recent.map((c) => (
-                <HistoryRow key={c.id} check={c} />
-              ))}
+              )}
             </div>
 
-            <p className={styles.disclaimer}>
-              Hasil risiko rendah bukan jaminan keamanan. Tetap periksa alamat
-              situs sebelum masuk.
-            </p>
-          </>
-        ) : (
-          <>
-            <div className={styles.emptyCard}>
-              <div className={styles.emptyTitle}>Belum ada pemeriksaan</div>
-              <div className={styles.emptyText}>
-                Riwayat Anda masih kosong. Hasil pemeriksaan pertama akan muncul
-                di sini.
+            {loading ? (
+              <div className={styles.skeleton} aria-hidden="true" />
+            ) : hasHistory ? (
+              <div className={styles.rowList}>
+                {recent.map((c) => (
+                  <HistoryRow key={c.id} check={c} />
+                ))}
               </div>
-              <div className={styles.emptyMuted}>
-                Mulai dengan menempelkan URL pada kolom di atas.
+            ) : (
+              <div className={styles.emptyState}>
+                <p className={styles.emptyTitle}>Belum ada pemeriksaan</p>
+                <p className={styles.emptyDesc}>
+                  Tempel URL pada command bar di atas atau pilih salah satu
+                  contoh uji untuk melihat hasil inspeksi berlapis.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <aside className={styles.telemetryCol}>
+            <div className={styles.telemetryPanel}>
+              <div className={styles.metricRow}>
+                <div className={styles.metricCell}>
+                  <span className={styles.metricLabel}>TOTAL PERCOBAAN</span>
+                  <span className={styles.metricValue}>{totalAttempts}</span>
+                </div>
+                <div className={styles.metricCell}>
+                  <span className={styles.metricLabel}>
+                    HASIL TERSEDIA{failed > 0 ? ` · ${failed} GAGAL` : ""}
+                  </span>
+                  <span className={styles.metricValue}>{resultsAvailable}</span>
+                </div>
               </div>
             </div>
 
-            <div className={styles.guide}>
-              <h2 className={styles.guideTitle}>Cara memeriksa</h2>
-              <ol className={styles.guideList}>
-                <li>Salin URL tanpa membukanya.</li>
-                <li>Tempel URL, lalu pilih Periksa URL.</li>
-                <li>Baca hasil dan alasan tingkat risikonya.</li>
-              </ol>
+            <div className={styles.layersPanel}>
+              <h2 className={styles.panelTitle}>4 Lapisan Inspeksi</h2>
+              <ul className={styles.layerList}>
+                {INSPECTION_LAYERS.map((name) => (
+                  <li key={name} className={styles.layerRow}>
+                    <span className={styles.layerName}>{name}</span>
+                    <span className={styles.layerStatus}>
+                      <span className={styles.activeDot} aria-hidden="true" />
+                      Aktif
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </>
-        )}
+          </aside>
+        </section>
       </div>
     </Screen>
   );

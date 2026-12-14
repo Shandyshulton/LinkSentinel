@@ -1,20 +1,17 @@
 .bar {
-  height: 32px;
-  flex: 0 0 32px;
+  height: 44px;
+  padding: 0 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
-}
-
-.time {
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-text-strong);
+  flex-shrink: 0;
 }
 
-.indicators {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+@media (min-width: 768px) {
+  .bar {
+    display: none;
+  }
 }

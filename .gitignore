@@ -2,10 +2,11 @@
 .DS_Store
 Thumbs.db
 
-# Editor
+# Editor & AI tooling
 .vscode/
 .idea/
 *.swp
+.commandcode/
 
 # Log
 *.log
@@ -19,6 +20,7 @@ Thumbs.db
 
 # Riset / evaluasi (tidak ikut deploy)
 evaluation/.venv/
+evaluation/__pycache__/
 evaluation/data/raw/
 evaluation/data/*.csv
 # File error prediksi bisa besar (mengandung URL) -> jangan di-commit.

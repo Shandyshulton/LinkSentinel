@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Test-only dependencies (tidak dipakai produksi).
+pytest>=8.3,<9

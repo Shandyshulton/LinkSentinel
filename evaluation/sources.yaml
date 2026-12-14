@@ -19,12 +19,30 @@ sources:
     # sehingga diabaikan agar evaluasi murni berbasis URL.
 
   tranco:
-    # Opsional. Hanya dipakai bila file ada. Saat ini TIDAK tersedia.
-    enabled: false
-    path: data/raw/tranco/tranco.csv
+    # Daftar domain populer. Format: rank,domain (tanpa header).
+    enabled: true
+    path: data/raw/tranco/top-1m.csv
     # Ambil hanya domain berakhiran .id (termasuk co.id, go.id, ac.id, web.id).
     id_suffixes:
       - .id
     url_template: "https://{domain}"
     label: 0                     # semua legitimate
     source_name: tranco
+
+  # Dataset eksternal — HANYA untuk evaluasi (tidak untuk melatih/menyetel).
+  # Sumber: Kaggle "malicious_phish.csv" (kolom: url, type).
+  # Pemetaan kelas sumber -> label akhir; kelas lain DIBUANG.
+  external:
+    enabled: true
+    path: data/raw/external/malicious_phish.csv
+    url_column: url
+    label_column: type
+    # type -> label akhir (1=phishing, 0=legitimate). Hanya 2 kelas dipakai.
+    class_map:
+      benign: 0
+      phishing: 1
+    # Kelas yang dibuang (bukan benign/phishing murni):
+    drop_classes:
+      - defacement
+      - malware
+    source_name: external

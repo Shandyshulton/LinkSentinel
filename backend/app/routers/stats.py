@@ -28,7 +28,7 @@ def get_stats(
     ).scalar_one()
     results_available = total_attempts - failed_count
 
-    # Hitung per tingkat risiko
+    # Hitung per tingkat risiko; hanya entri berhasil punya risk_level.
     counts: dict[str, int] = {level: 0 for level in _LEVELS}
     rows = db.execute(
         select(Check.risk_level, func.count())

@@ -1,0 +1,238 @@
+{
+  "version": "lr-normalized-2026-12-14",
+  "created_at": "2026-12-14T03:26:43+00:00",
+  "variant": "normalized",
+  "engine": "logistic_regression",
+  "feature_names": [
+    "url_len",
+    "host_len",
+    "path_len",
+    "num_dots",
+    "num_hyphens",
+    "num_digits",
+    "num_subdomains",
+    "has_at",
+    "is_ip",
+    "risky_tld",
+    "cred_kw_in_host",
+    "cred_kw_in_path",
+    "brand_spoof_in_host_or_path",
+    "host_entropy",
+    "host_digit_ratio",
+    "suspicious_redirect_param",
+    "num_slash",
+    "num_query"
+  ],
+  "coefficients": {
+    "url_len": 2.320896,
+    "host_len": 0.562661,
+    "path_len": -0.421622,
+    "num_dots": -0.91262,
+    "num_hyphens": 0.46049,
+    "num_digits": 1.608404,
+    "num_subdomains": 1.823351,
+    "has_at": 0.907876,
+    "is_ip": 0.076706,
+    "risky_tld": 1.179359,
+    "cred_kw_in_host": 0.227477,
+    "cred_kw_in_path": 0.019689,
+    "brand_spoof_in_host_or_path": 0.066021,
+    "host_entropy": -0.442873,
+    "host_digit_ratio": 0.468091,
+    "suspicious_redirect_param": 0.313643,
+    "num_slash": -0.776856,
+    "num_query": -1.060197
+  },
+  "intercept": -0.622166,
+  "scaler_mean": [
+    35.433018,
+    18.022539,
+    6.25323,
+    1.419451,
+    0.269893,
+    2.018557,
+    0.354144,
+    0.006143,
+    0.001322,
+    0.031867,
+    0.013392,
+    0.040731,
+    0.001394,
+    3.027328,
+    0.032117,
+    0.000967,
+    2.545364,
+    0.124184
+  ],
+  "scaler_scale": [
+    39.782759,
+    9.623302,
+    19.001949,
+    0.672315,
+    0.73254,
+    8.983776,
+    0.645622,
+    0.078135,
+    0.036338,
+    0.175645,
+    0.120068,
+    0.22236,
+    0.037313,
+    0.646148,
+    0.093206,
+    0.031085,
+    1.286492,
+    0.68584
+  ],
+  "feature_reasons": {
+    "url_len": "URL jauh lebih panjang dari biasanya, pola umum untuk menyembunyikan tujuan.",
+    "host_len": "Nama domain tidak wajar panjangnya.",
+    "path_len": "Jalur (path) URL sangat panjang dan tidak lazim.",
+    "num_dots": "Alamat memakai banyak titik, sering dipakai untuk menyamarkan domain.",
+    "num_hyphens": "Nama domain memakai banyak tanda hubung, pola umum phishing.",
+    "num_digits": "Alamat mengandung banyak angka, pola yang sering muncul pada tautan mencurigakan.",
+    "num_subdomains": "Alamat memakai banyak subdomain sehingga domain asli sulit dikenali.",
+    "has_at": "URL mengandung karakter '@' yang dapat menyembunyikan tujuan.",
+    "is_ip": "Alamat menggunakan IP langsung, bukan nama domain resmi.",
+    "risky_tld": "Domain memakai ekstensi yang sering disalahgunakan.",
+    "cred_kw_in_host": "Nama domain/subdomain memuat kata kunci sensitif atau verifikasi akun.",
+    "cred_kw_in_path": "Jalur (path) atau kueri URL memuat kata kunci sensitif atau verifikasi akun.",
+    "brand_spoof_in_host_or_path": "Alamat mencantumkan nama merek/bank populer pada domain yang bukan situs resminya.",
+    "host_entropy": "Nama domain memiliki pola karakter acak (entropi tinggi) yang tidak lazim.",
+    "host_digit_ratio": "Proporsi angka pada nama domain terlalu tinggi, pola umum tautan palsu.",
+    "suspicious_redirect_param": "URL mengandung parameter pengalihan (redirect) ke alamat eksternal lain.",
+    "num_slash": "URL memakai banyak pemisah jalur.",
+    "num_query": "URL memuat banyak parameter kueri."
+  },
+  "feature_importance": [
+    {
+      "feature": "url_len",
+      "coefficient": 2.320896
+    },
+    {
+      "feature": "num_subdomains",
+      "coefficient": 1.823351
+    },
+    {
+      "feature": "num_digits",
+      "coefficient": 1.608404
+    },
+    {
+      "feature": "risky_tld",
+      "coefficient": 1.179359
+    },
+    {
+      "feature": "num_query",
+      "coefficient": -1.060197
+    },
+    {
+      "feature": "num_dots",
+      "coefficient": -0.91262
+    },
+    {
+      "feature": "has_at",
+      "coefficient": 0.907876
+    },
+    {
+      "feature": "num_slash",
+      "coefficient": -0.776856
+    },
+    {
+      "feature": "host_len",
+      "coefficient": 0.562661
+    },
+    {
+      "feature": "host_digit_ratio",
+      "coefficient": 0.468091
+    },
+    {
+      "feature": "num_hyphens",
+      "coefficient": 0.46049
+    },
+    {
+      "feature": "host_entropy",
+      "coefficient": -0.442873
+    },
+    {
+      "feature": "path_len",
+      "coefficient": -0.421622
+    },
+    {
+      "feature": "suspicious_redirect_param",
+      "coefficient": 0.313643
+    },
+    {
+      "feature": "cred_kw_in_host",
+      "coefficient": 0.227477
+    },
+    {
+      "feature": "is_ip",
+      "coefficient": 0.076706
+    },
+    {
+      "feature": "brand_spoof_in_host_or_path",
+      "coefficient": 0.066021
+    },
+    {
+      "feature": "cred_kw_in_path",
+      "coefficient": 0.019689
+    }
+  ],
+  "metrics": {
+    "n": 40208,
+    "accuracy": 0.7652,
+    "precision": 0.9675,
+    "recall": 0.5488,
+    "f1": 0.7004,
+    "fpr": 0.0185,
+    "high_conf_fpr": 0.0019
+  },
+  "metrics_test": {
+    "n": 40208,
+    "accuracy": 0.7652,
+    "precision": 0.9675,
+    "recall": 0.5488,
+    "f1": 0.7004,
+    "fpr": 0.0185,
+    "high_conf_fpr": 0.0019
+  },
+  "benchmark_metrics": {
+    "main_test": {
+      "n": 40208,
+      "accuracy": 0.7652,
+      "precision": 0.9675,
+      "recall": 0.5488,
+      "f1": 0.7004,
+      "fpr": 0.0185,
+      "high_conf_fpr": 0.0019
+    },
+    "test_tranco": {
+      "n": 990,
+      "accuracy": 0.998,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.002,
+      "high_conf_fpr": 0.0
+    },
+    "external_test": {
+      "n": 120000,
+      "accuracy": 0.5036,
+      "precision": 0.5081,
+      "recall": 0.2252,
+      "f1": 0.3121,
+      "fpr": 0.218,
+      "high_conf_fpr": 0.0978
+    },
+    "hard_negatives": {
+      "n": 73,
+      "accuracy": 0.9178,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0822,
+      "high_conf_fpr": 0.0137
+    }
+  },
+  "note": "Dihasilkan oleh evaluation/retrain_pipeline.py. Probabilitas dihitung dengan sigmoid dari intercept + sum(coef_i * (x_i - mean_i) / scale_i)."
+}

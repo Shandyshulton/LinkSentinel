@@ -1,0 +1,90 @@
+{
+  "run": "baseline15_rules_phiusiil_normalized",
+  "engine": "rules",
+  "dataset": "test_normalized",
+  "threshold": 2,
+  "disabled_rules": [],
+  "overall": {
+    "n": 40088,
+    "n_pos": 19984,
+    "n_neg": 20104,
+    "TP": 1126,
+    "FP": 10,
+    "TN": 20094,
+    "FN": 18858,
+    "accuracy": 0.5293,
+    "precision": 0.9912,
+    "recall": 0.0563,
+    "f1": 0.1066,
+    "fpr": 0.0005,
+    "precision_ci": [
+      0.9839,
+      0.9952
+    ],
+    "recall_ci": [
+      0.0532,
+      0.0596
+    ],
+    "fpr_ci": [
+      0.0003,
+      0.0009
+    ],
+    "indicative": false
+  },
+  "by_is_indonesian": {
+    "indonesian": {
+      "n": 156,
+      "n_pos": 117,
+      "n_neg": 39,
+      "TP": 3,
+      "FP": 0,
+      "TN": 39,
+      "FN": 114,
+      "accuracy": 0.2692,
+      "precision": 1.0,
+      "recall": 0.0256,
+      "f1": 0.05,
+      "fpr": 0.0,
+      "precision_ci": [
+        0.4385,
+        1.0
+      ],
+      "recall_ci": [
+        0.0088,
+        0.0727
+      ],
+      "fpr_ci": [
+        0.0,
+        0.0897
+      ],
+      "indicative": true
+    },
+    "non_indonesian": {
+      "n": 39932,
+      "n_pos": 19867,
+      "n_neg": 20065,
+      "TP": 1123,
+      "FP": 10,
+      "TN": 20055,
+      "FN": 18744,
+      "accuracy": 0.5304,
+      "precision": 0.9912,
+      "recall": 0.0565,
+      "f1": 0.107,
+      "fpr": 0.0005,
+      "precision_ci": [
+        0.9838,
+        0.9952
+      ],
+      "recall_ci": [
+        0.0534,
+        0.0598
+      ],
+      "fpr_ci": [
+        0.0003,
+        0.0009
+      ],
+      "indicative": false
+    }
+  }
+}

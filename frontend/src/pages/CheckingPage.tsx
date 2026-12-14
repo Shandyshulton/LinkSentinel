@@ -33,6 +33,8 @@ export function CheckingPage() {
   const [phase, setPhase] = useState<Phase>("checking");
   const [errorMsg, setErrorMsg] = useState<string>("");
   const cancelled = useRef(false);
+  // Membatalkan request yang masih berjalan saat pengguna menekan "Batalkan".
+  const abortRef = useRef<AbortController | null>(null);
   // Penjaga agar POST /checks hanya dikirim sekali per navigasi. Tanpa ini,
   // React StrictMode (dev) menjalankan effect dua kali dan membuat dua record.
   const startedKey = useRef<string | null>(null);
@@ -55,13 +57,16 @@ export function CheckingPage() {
     setPhase("checking");
     setErrorMsg("");
 
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     // Animasikan tahap 1 -> 2 untuk memberi umpan balik visual.
     const t1 = setTimeout(() => !cancelled.current && setStage(1), 700);
 
     // Jalankan pemeriksaan sebenarnya ke backend.
     const run = async () => {
       try {
-        const check = await api.checkUrl(url);
+        const check = await api.checkUrl(url, { signal: controller.signal });
         if (cancelled.current) return;
         setStage(2);
         // Beri jeda singkat agar tahap akhir terlihat, lalu buka hasil.
@@ -74,7 +79,9 @@ export function CheckingPage() {
           }
         }, 500);
       } catch (err) {
-        if (cancelled.current) return;
+        // Pembatalan pengguna (AbortController) bukan kegagalan pemeriksaan.
+        if (cancelled.current || (err instanceof DOMException && err.name === "AbortError"))
+          return;
         if (err instanceof ApiError && err.status === 422) {
           setPhase("invalid");
           setErrorMsg(err.message);
@@ -92,9 +99,10 @@ export function CheckingPage() {
 
     // Catatan: cleanup TIDAK menyetel cancelled=true. Pada React StrictMode
     // (dev) effect dijalankan dua kali (mount→cleanup→mount), dan menyetel
-    // cancelled di cleanup akan memblokir navigasi ke halaman hasil. Pembatalan
-    // nyata hanya dilakukan lewat tombol "Batalkan" (handleCancel). Timer tetap
-    // dibersihkan agar tidak bocor.
+    // cancelled di cleanup akan memblokir navigasi ke halaman hasil, dan
+    // abort() di cleanup akan membunuh request karena StrictMode menjalankan
+    // effect dua kali (mount→cleanup→mount) lalu mount kedua berhenti di
+    // penjaga startedKey. Jadi pembatalan nyata hanya lewat tombol "Batalkan".
     return () => {
       clearTimeout(t1);
     };
@@ -104,6 +112,7 @@ export function CheckingPage() {
 
   const handleCancel = () => {
     cancelled.current = true;
+    abortRef.current?.abort();
     navigate("/home", { replace: true });
   };
 

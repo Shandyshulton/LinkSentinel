@@ -15,3 +15,33 @@ services:
         sync: false # isi manual dengan connection string Neon
       - key: FRONTEND_ORIGIN
         sync: false # isi dengan URL Vercel, mis. https://linksentinel.vercel.app
+      # Deteksi berlapis. API key kosong = lapisan eksternal dilewati.
+      - key: GOOGLE_SAFE_BROWSING_API_KEY
+        sync: false
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: EXTERNAL_LOOKUPS_ENABLED
+        value: "true"
+      - key: PASSIVE_SIGNALS_ENABLED
+        value: "true"
+      - key: TLS_PROBE_ENABLED
+        value: "true"
+      - key: SAFE_BROWSING_TIMEOUT
+        value: "2.5"
+      - key: RDAP_TIMEOUT
+        value: "2.0"
+      - key: TLS_TIMEOUT
+        value: "1.5"
+      - key: THREAT_INTEL_CACHE_TTL_HOURS
+        value: "6"
+      - key: RDAP_CACHE_TTL_HOURS
+        value: "24"
+      # Rate limiting (in-memory, tanpa Redis).
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_SCAN_PER_MINUTE
+        value: "25"
+      - key: RATE_LIMIT_SCAN_PER_HOUR
+        value: "250"
+      - key: RATE_LIMIT_GENERAL_PER_MINUTE
+        value: "30"

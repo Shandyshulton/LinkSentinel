@@ -48,17 +48,43 @@ diuntungkan oleh bias ini. Karena itu Fase 1 menyediakan **varian normalized**
 (skema, "www.", kapitalisasi, dan trailing slash dibuang di kedua kelas) untuk
 mengukur performa tanpa jalan pintas tersebut.
 
-## Tranco (subset Indonesia) — TIDAK TERSEDIA
+## Tranco (subset Indonesia) — TERSEDIA (Fase 1.5)
 
 | Atribut | Nilai |
 |---------|-------|
-| Status | **Belum tersedia** — `data/raw/tranco/` tidak ada |
-| Rencana | Ambil domain `.id` (termasuk co.id, go.id, ac.id, web.id), jadikan `https://<domain>`, label 0 (legitimate) |
+| Sumber | Tranco top-1m (`data/raw/tranco/top-1m.csv`) |
+| Format | `rank,domain` (tanpa header) |
+| Lisensi | Tranco (akademik, bebas dipakai dengan atribusi) |
+| Seleksi | Domain berakhiran `.id` → URL `https://<domain>`, label 0 (legitimate) |
+| Jumlah | 4.946 domain `.id` valid & unik |
+| Split | train_tranco.csv = 3.956 · test_tranco.csv = 990 (80/20, seed 42) |
+| Pemakaian | Evaluasi legitimate Indonesia. **Tidak** mengubah test.csv PhiUSIIL. |
 
-Karena file Tranco belum ada, subset Indonesia saat ini **hanya** berasal dari
-domain `.id` yang kebetulan muncul di PhiUSIIL (827 URL sebelum seimbang;
-623 train / 156 test setelah split). Subset ini kecil dan tidak mewakili;
-hasil per-subset Indonesia harus dibaca dengan hati-hati.
+Subset `.id` dari PhiUSIIL (827 URL) tetap ada di dataset utama, namun untuk
+evaluasi legitimate Indonesia yang lebih andal dipakai `test_tranco.csv`.
+
+## Hard negatives (Fase 1.5) — hanya evaluasi
+
+| Atribut | Nilai |
+|---------|-------|
+| Berkas | `data/hard_negatives.csv` (kolom: url,label,category,date_verified) |
+| Isi | 73 URL legitimate yang "mirip phishing" (semua label 0) |
+| Kategori | pemerintah, bank_login, layanan_global, kampus, ecommerce, subdomain_dalam, ewallet |
+| Asal | Disediakan pengguna (tidak dikarang/diubah oleh skrip) |
+| Pemakaian | **Hanya evaluasi** (bukan training/tuning). Dikunci di TEST_LOCK.md. |
+| Catatan | n=73 → hasil per subset bersifat **indikatif**. |
+
+## Dataset eksternal (Fase 1.5) — hanya evaluasi
+
+| Atribut | Nilai |
+|---------|-------|
+| Sumber | Kaggle "malicious_phish.csv" (`data/raw/external/`) |
+| Kolom | `url`, `type` |
+| Kelas dipakai | `benign` → 0, `phishing` → 1 |
+| Kelas dibuang | `defacement`, `malware` |
+| Pembersihan | buang kelas lain (651.191 → 522.214), dedup, buang URL yang identik dengan train PhiUSIIL (anti-kebocoran), validasi URL |
+| Hasil | `external_test.csv` = 120.000 baris seimbang (60k phishing / 60k legitimate) |
+| Pemakaian | **Hanya evaluasi** (bukan training/tuning). Dikunci di TEST_LOCK.md. |
 
 ## Catatan lisensi
 

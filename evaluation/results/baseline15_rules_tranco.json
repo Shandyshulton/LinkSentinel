@@ -1,0 +1,90 @@
+{
+  "run": "baseline15_rules_tranco",
+  "engine": "rules",
+  "dataset": "test_tranco.csv",
+  "threshold": 2,
+  "disabled_rules": [],
+  "overall": {
+    "n": 990,
+    "n_pos": 0,
+    "n_neg": 990,
+    "TP": 0,
+    "FP": 0,
+    "TN": 990,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0,
+    "precision_ci": [
+      0.0,
+      0.0
+    ],
+    "recall_ci": [
+      0.0,
+      0.0
+    ],
+    "fpr_ci": [
+      0.0,
+      0.0039
+    ],
+    "indicative": true
+  },
+  "by_is_indonesian": {
+    "indonesian": {
+      "n": 990,
+      "n_pos": 0,
+      "n_neg": 990,
+      "TP": 0,
+      "FP": 0,
+      "TN": 990,
+      "FN": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "fpr_ci": [
+        0.0,
+        0.0039
+      ],
+      "indicative": true
+    },
+    "non_indonesian": {
+      "n": 0,
+      "n_pos": 0,
+      "n_neg": 0,
+      "TP": 0,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0,
+      "accuracy": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "precision_ci": [
+        0.0,
+        0.0
+      ],
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "fpr_ci": [
+        0.0,
+        0.0
+      ],
+      "indicative": true
+    }
+  }
+}

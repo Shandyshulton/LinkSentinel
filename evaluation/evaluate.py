@@ -143,21 +143,42 @@ def _predict(raw_url: str, threshold: int, disabled: set[str]) -> int | None:
         return None
 
 
+def _wilson(k: int, n: int) -> list[float]:
+    """Interval kepercayaan Wilson 95% untuk proporsi k/n. Kembalikan [lo, hi]."""
+    if n == 0:
+        return [0.0, 0.0]
+    z = 1.959963984540054  # 95%
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = (z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5)) / denom
+    return [round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)]
+
+
 def _metrics(y_true: list[int], y_pred: list[int]) -> dict:
     tp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)
     fp = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 1)
     tn = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 0)
     fn = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 0)
     n = len(y_true)
+    n_pos = tp + fn   # jumlah phishing sebenarnya
+    n_neg = fp + tn   # jumlah legitimate sebenarnya
     acc = (tp + tn) / n if n else 0.0
     prec = tp / (tp + fp) if (tp + fp) else 0.0
     rec = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
     fpr = fp / (fp + tn) if (fp + tn) else 0.0
     return {
-        "n": n, "TP": tp, "FP": fp, "TN": tn, "FN": fn,
+        "n": n, "n_pos": n_pos, "n_neg": n_neg,
+        "TP": tp, "FP": fp, "TN": tn, "FN": fn,
         "accuracy": round(acc, 4), "precision": round(prec, 4),
         "recall": round(rec, 4), "f1": round(f1, 4), "fpr": round(fpr, 4),
+        # Interval kepercayaan Wilson 95%.
+        "precision_ci": _wilson(tp, tp + fp),
+        "recall_ci": _wilson(tp, tp + fn),
+        "fpr_ci": _wilson(fp, fp + tn),
+        # Tandai indikatif bila kelas mana pun < 100 sampel.
+        "indicative": bool(n_pos < 100 or n_neg < 100),
     }
 
 
@@ -177,8 +198,12 @@ def _verify_mirror(urls: list[str]) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["train", "test"], required=True)
-    ap.add_argument("--variant", choices=["raw", "normalized"], required=True)
+    ap.add_argument("--split", choices=["train", "test"], default="test")
+    ap.add_argument("--variant", choices=["raw", "normalized"], default="raw")
+    # --dataset menimpa --split/--variant: evaluasi file CSV sembarang di data/.
+    ap.add_argument("--dataset", default=None,
+                    help="nama file CSV di data/ (mis. test_tranco.csv). "
+                         "Jika diisi, --split/--variant diabaikan.")
     ap.add_argument("--threshold", type=int, default=2)
     ap.add_argument("--disable-rule", action="append", default=[], choices=RULE_NAMES)
     ap.add_argument("--name", default=None, help="nama run untuk file hasil")
@@ -186,10 +211,18 @@ def main() -> None:
     args = ap.parse_args()
 
     disabled = set(args.disable_rule)
-    fname = "train" if args.split == "train" else "test"
-    if args.variant == "normalized":
-        fname += "_normalized"
-    df = pd.read_csv(HERE / "data" / f"{fname}.csv")
+    if args.dataset:
+        df = pd.read_csv(HERE / "data" / args.dataset)
+        source_label = args.dataset
+    else:
+        fname = "train" if args.split == "train" else "test"
+        if args.variant == "normalized":
+            fname += "_normalized"
+        df = pd.read_csv(HERE / "data" / f"{fname}.csv")
+        source_label = fname
+    # Kolom is_indonesian mungkin tak ada pada beberapa file; default False.
+    if "is_indonesian" not in df.columns:
+        df["is_indonesian"] = False
 
     # Verifikasi mirror konsisten pada sampel (hanya saat ada ablation).
     if disabled:
@@ -230,13 +263,13 @@ def main() -> None:
         "non_indonesian": _metrics(idn_true[0], idn_pred[0]),
     }
 
-    run_name = args.name or f"rules_{args.split}_{args.variant}"
+    run_name = args.name or f"rules_{source_label}"
     if disabled:
         run_name += "_no-" + "-".join(sorted(disabled))
 
     result = {
         "run": run_name, "engine": "rules",
-        "split": args.split, "variant": args.variant,
+        "dataset": source_label,
         "threshold": args.threshold, "disabled_rules": sorted(disabled),
         "overall": overall, "by_is_indonesian": by_idn,
     }

@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, Integer, String, Text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.database import Base
@@ -34,6 +35,8 @@ class Check(Base):
 
     # Alasan penilaian (JSON string berisi list alasan)
     reasons: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Ringkasan sinyal teknis analisis berlapis (JSONB, nullable untuk kompatibilitas lama)
+    signals_summary: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     # Pesan error bila status failed
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 

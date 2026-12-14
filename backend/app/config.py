@@ -12,6 +12,35 @@ class Settings(BaseSettings):
     # Contoh produksi: "https://linksentinel.vercel.app,http://localhost:5173"
     frontend_origin: str = "http://localhost:5173"
 
+    # --- Deteksi berlapis (layered hybrid detection) ---------------------
+    # Saklar global lapisan eksternal. Test mematikan ini agar tidak ada
+    # panggilan jaringan sungguhan.
+    external_lookups_enabled: bool = True
+    # Sinyal pasif (RDAP umur domain + metadata TLS).
+    passive_signals_enabled: bool = True
+    tls_probe_enabled: bool = True
+
+    # Threat intelligence. Kosongkan untuk melewati lapisan ini tanpa error.
+    google_safe_browsing_api_key: str = ""
+    virustotal_api_key: str = ""
+
+    # Timeout ketat (detik) agar total latensi tetap singkat.
+    safe_browsing_timeout: float = 2.5
+    rdap_timeout: float = 2.0
+    tls_timeout: float = 1.5
+
+    # TTL cache berbasis PostgreSQL.
+    threat_intel_cache_ttl_hours: int = 6
+    rdap_cache_ttl_hours: int = 24
+
+    # --- Rate limiting (in-memory, tanpa Redis) ---------------------------
+    # Cukup longgar untuk manusia, efektif menahan bot. Semua dapat diatur
+    # lewat .env dan di-reset saat menjalankan pytest.
+    rate_limit_enabled: bool = True
+    rate_limit_scan_per_minute: int = 25
+    rate_limit_scan_per_hour: int = 250
+    rate_limit_general_per_minute: int = 30
+
     @property
     def allowed_origins(self) -> list[str]:
         """Pecah frontend_origin menjadi daftar origin yang sudah dirapikan."""

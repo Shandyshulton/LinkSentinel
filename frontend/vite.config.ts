@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 // Proxy /api ke backend FastAPI selama pengembangan.
@@ -12,5 +12,13 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
+  },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./src/test/setup.ts",
+    css: true,
+    restoreMocks: true,
+    include: ["src/**/*.test.{ts,tsx}"],
   },
 });

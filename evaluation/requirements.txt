@@ -3,3 +3,5 @@ scikit-learn
 joblib
 tldextract
 pyyaml
+# Hanya untuk pull_feedback.py (ekspor scan_feedback dari PostgreSQL).
+psycopg[binary]>=3.3,<3.4

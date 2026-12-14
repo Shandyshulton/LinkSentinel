@@ -25,6 +25,11 @@ const PREFS: { key: PrefKey; name: string; desc: string }[] = [
     name: "Notifikasi pengingat",
     desc: "Ingatkan untuk memeriksa tautan sebelum membukanya.",
   },
+  {
+    key: "strict_mode",
+    name: "Mode ketat",
+    desc: "Periksa lebih banyak tautan ke basis data ancaman eksternal; hasil bisa sedikit lebih lama.",
+  },
 ];
 
 const FAQS: { q: string; a: string }[] = [

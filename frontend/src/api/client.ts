@@ -1,4 +1,4 @@
-import type { Check, Settings, Stats } from "../types";
+import type { Check, Feedback, FeedbackLabel, Settings, Stats } from "../types";
 import { getDeviceId } from "../lib/device";
 
 // Saat dev: kosong -> pakai proxy Vite ("/api" -> backend lokal).
@@ -19,6 +19,7 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  // AbortError dari signal diteruskan apa adanya ke pemanggil.
   const res = await fetch(`${BASE}${path}`, {
     ...init,
     headers: {
@@ -45,10 +46,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  checkUrl(url: string): Promise<Check> {
+  checkUrl(url: string, options?: { signal?: AbortSignal }): Promise<Check> {
     return request<Check>("/checks", {
       method: "POST",
       body: JSON.stringify({ url }),
+      signal: options?.signal,
     });
   },
 
@@ -85,6 +87,16 @@ export const api = {
     return request<Settings>("/settings", {
       method: "PATCH",
       body: JSON.stringify(payload),
+    });
+  },
+
+  submitFeedback(
+    scanId: number,
+    reportedLabel: FeedbackLabel,
+  ): Promise<Feedback> {
+    return request<Feedback>(`/scans/${scanId}/feedback`, {
+      method: "POST",
+      body: JSON.stringify({ reported_label: reportedLabel }),
     });
   },
 };

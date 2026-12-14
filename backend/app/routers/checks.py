@@ -1,4 +1,5 @@
 import json
+import uuid
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -6,11 +7,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
-from app.deps import get_owner_id
+from app.deps import get_owner_id, scan_rate_limit
 from app.models.check import Check
-from app.models.setting import Setting
-from app.schemas.check import CheckRequest, CheckResponse
-from app.services import detector
+from app.schemas.check import CheckRequest, CheckResponse, SignalsSummary
+from app.services import detector, layered, preferences
 from app.services.detector import InvalidUrlError
 
 router = APIRouter(prefix="/api/checks", tags=["checks"])
@@ -18,6 +18,11 @@ router = APIRouter(prefix="/api/checks", tags=["checks"])
 
 def _to_response(check: Check) -> CheckResponse:
     reasons = json.loads(check.reasons) if check.reasons else []
+    summary = (
+        SignalsSummary(**check.signals_summary)
+        if isinstance(check.signals_summary, dict)
+        else None
+    )
     return CheckResponse(
         id=check.id,
         url=check.url,
@@ -26,52 +31,93 @@ def _to_response(check: Check) -> CheckResponse:
         risk_level=check.risk_level,
         risk_score=check.risk_score,
         reasons=reasons,
+        signals_summary=summary,
         error_message=check.error_message,
         created_at=check.created_at,
     )
 
 
-def _get_settings(db: Session) -> Setting:
-    setting = db.get(Setting, 1)
-    if setting is None:
-        setting = Setting(id=1)
-        db.add(setting)
-        db.commit()
-        db.refresh(setting)
-    return setting
+def _best_effort_domain(raw_url: str) -> str:
+    """Ambil host bila bisa; untuk URL rusak pakai potongan URL sebagai domain."""
+    try:
+        _, host = detector.normalize_and_validate(raw_url)
+        return host
+    except InvalidUrlError:
+        return raw_url[:512]
 
 
-@router.post("", response_model=CheckResponse, status_code=status.HTTP_201_CREATED)
-def create_check(
+def _persist_failed(db: Session, owner_id: str, url: str, message: str) -> None:
+    """Simpan entri gagal bila perangkat ini mengaktifkan 'Simpan riwayat'.
+
+    Kegagalan tetap dikembalikan sebagai error HTTP; penyimpanan ini semata
+    agar filter "Gagal" di Riwayat dan failed_count di Statistik akurat.
+    """
+    if not preferences.save_history_enabled(db, uuid.UUID(owner_id)):
+        return
+    check = Check(
+        owner_id=owner_id,
+        url=url[:2048],
+        domain=_best_effort_domain(url),
+        status="failed",
+        risk_level=None,
+        risk_score=None,
+        reasons=json.dumps([], ensure_ascii=False),
+        error_message=message,
+    )
+    db.add(check)
+    db.commit()
+
+
+@router.post(
+    "",
+    response_model=CheckResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(scan_rate_limit)],
+)
+async def create_check(
     payload: CheckRequest,
     db: Session = Depends(get_db),
     owner_id: str = Depends(get_owner_id),
 ) -> CheckResponse:
-    """Periksa sebuah URL dan (opsional) simpan hasilnya ke riwayat."""
+    """Periksa sebuah URL (deteksi berlapis) dan simpan hasilnya ke riwayat."""
+    raw_url = payload.url.strip()
+
     try:
         _, host = detector.normalize_and_validate(payload.url)
     except InvalidUrlError as exc:
-        # 422 -> frontend menampilkan layar "URL tidak valid"
+        # 422 -> frontend menampilkan layar "URL tidak valid". Kegagalan
+        # dicatat lebih dulu (bila diizinkan) agar muncul di riwayat.
+        _persist_failed(db, owner_id, raw_url, str(exc))
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
         ) from exc
 
-    result = detector.analyze(payload.url)
-    settings_row = _get_settings(db)
+    prefs = preferences.get_settings(db, uuid.UUID(owner_id))
+    try:
+        result, trace = await layered.analyze_url(
+            payload.url, db=db, strict_mode=prefs.strict_mode
+        )
+    except Exception as exc:  # noqa: BLE001 - catat kegagalan analisis apa pun
+        message = "Pemeriksaan gagal diproses. Coba lagi beberapa saat lagi."
+        _persist_failed(db, owner_id, raw_url, message)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=message
+        ) from exc
 
     check = Check(
         owner_id=owner_id,
-        url=payload.url.strip(),
+        url=raw_url,
         domain=host,
         status="completed",
         risk_level=result.risk_level,
         risk_score=result.risk_score,
         reasons=json.dumps(result.reasons, ensure_ascii=False),
+        signals_summary=trace.signals_summary,
         error_message=None,
     )
 
-    # Hormati preferensi "Simpan riwayat"
-    if settings_row.save_history:
+    # Hormati preferensi "Simpan riwayat" milik perangkat ini
+    if prefs.save_history:
         db.add(check)
         db.commit()
         db.refresh(check)

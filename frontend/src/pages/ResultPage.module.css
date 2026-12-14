@@ -69,6 +69,113 @@
   word-break: break-all;
 }
 
+.resolvedMeta {
+  padding: 10px 12px;
+  background: var(--color-surface-alt);
+  border-left: 3px solid var(--color-primary, #2563eb);
+  border-radius: var(--radius-sm, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resolvedTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.resolvedLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.copyResolvedBtn {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--color-border, #d1d5db);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.resolvedValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  word-break: break-all;
+}
+
+.signalsCard {
+  padding: 14px;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signalsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.signalsTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.shortenerBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-risk-suspicious-bg, #fff7ed);
+  color: var(--color-risk-suspicious, #c2410c);
+  border: 1px solid var(--color-risk-suspicious-border, #fed7aa);
+}
+
+.signalsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.signalChip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--color-surface, #ffffff);
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.signalLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.signalValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  word-break: break-word;
+}
+
 .reasonCard {
   padding: 16px;
   background: var(--color-surface-alt);

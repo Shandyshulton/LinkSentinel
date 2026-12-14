@@ -26,6 +26,17 @@ harus berjalan lebih dulu.
 - `npm run dev` — server pengembangan
 - `npm run build` — type-check + build produksi ke `dist/`
 - `npm run preview` — pratinjau hasil build
+- `npm run test` — jalankan test Vitest sekali
+- `npm run test:watch` — jalankan test Vitest dalam mode watch
+
+## Test
+
+Vitest + `@testing-library/react` (jsdom). Konfigurasi ada di `vite.config.ts`
+(blok `test`), setup global di `src/test/setup.ts`. Fokus saat ini:
+
+- `CheckingPage` — layar "URL tidak valid" (422), layar gagal + "Coba lagi",
+  dan pembatalan pemeriksaan via `AbortController`.
+- `HistoryPage` — filter tingkat risiko dan filter "Gagal".
 
 ## Peta layar → rute
 

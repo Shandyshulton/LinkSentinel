@@ -1,0 +1,388 @@
+{
+  "engine": "ml_baseline",
+  "variant": "normalized",
+  "models": {
+    "logistic_regression": {
+      "overall": {
+        "n": 40208,
+        "n_pos": 20104,
+        "n_neg": 20104,
+        "TP": 15235,
+        "FP": 932,
+        "TN": 19172,
+        "FN": 4869,
+        "accuracy": 0.8557,
+        "precision": 0.9424,
+        "recall": 0.7578,
+        "f1": 0.8401,
+        "fpr": 0.0464,
+        "precision_ci": [
+          0.9387,
+          0.9458
+        ],
+        "recall_ci": [
+          0.7518,
+          0.7637
+        ],
+        "fpr_ci": [
+          0.0435,
+          0.0494
+        ],
+        "indicative": false
+      },
+      "by_is_indonesian": {
+        "indonesian": {
+          "n": 156,
+          "n_pos": 117,
+          "n_neg": 39,
+          "TP": 102,
+          "FP": 0,
+          "TN": 39,
+          "FN": 15,
+          "accuracy": 0.9038,
+          "precision": 1.0,
+          "recall": 0.8718,
+          "f1": 0.9315,
+          "fpr": 0.0,
+          "precision_ci": [
+            0.9637,
+            1.0
+          ],
+          "recall_ci": [
+            0.7992,
+            0.9207
+          ],
+          "fpr_ci": [
+            0.0,
+            0.0897
+          ],
+          "indicative": true
+        },
+        "non_indonesian": {
+          "n": 40052,
+          "n_pos": 19987,
+          "n_neg": 20065,
+          "TP": 15133,
+          "FP": 932,
+          "TN": 19133,
+          "FN": 4854,
+          "accuracy": 0.8555,
+          "precision": 0.942,
+          "recall": 0.7571,
+          "f1": 0.8395,
+          "fpr": 0.0464,
+          "precision_ci": [
+            0.9383,
+            0.9455
+          ],
+          "recall_ci": [
+            0.7511,
+            0.763
+          ],
+          "fpr_ci": [
+            0.0436,
+            0.0494
+          ],
+          "indicative": false
+        }
+      }
+    },
+    "random_forest": {
+      "overall": {
+        "n": 40208,
+        "n_pos": 20104,
+        "n_neg": 20104,
+        "TP": 15210,
+        "FP": 687,
+        "TN": 19417,
+        "FN": 4894,
+        "accuracy": 0.8612,
+        "precision": 0.9568,
+        "recall": 0.7566,
+        "f1": 0.845,
+        "fpr": 0.0342,
+        "precision_ci": [
+          0.9535,
+          0.9598
+        ],
+        "recall_ci": [
+          0.7506,
+          0.7624
+        ],
+        "fpr_ci": [
+          0.0317,
+          0.0368
+        ],
+        "indicative": false
+      },
+      "by_is_indonesian": {
+        "indonesian": {
+          "n": 156,
+          "n_pos": 117,
+          "n_neg": 39,
+          "TP": 98,
+          "FP": 1,
+          "TN": 38,
+          "FN": 19,
+          "accuracy": 0.8718,
+          "precision": 0.9899,
+          "recall": 0.8376,
+          "f1": 0.9074,
+          "fpr": 0.0256,
+          "precision_ci": [
+            0.945,
+            0.9982
+          ],
+          "recall_ci": [
+            0.7602,
+            0.8935
+          ],
+          "fpr_ci": [
+            0.0045,
+            0.1318
+          ],
+          "indicative": true
+        },
+        "non_indonesian": {
+          "n": 40052,
+          "n_pos": 19987,
+          "n_neg": 20065,
+          "TP": 15112,
+          "FP": 686,
+          "TN": 19379,
+          "FN": 4875,
+          "accuracy": 0.8612,
+          "precision": 0.9566,
+          "recall": 0.7561,
+          "f1": 0.8446,
+          "fpr": 0.0342,
+          "precision_ci": [
+            0.9533,
+            0.9596
+          ],
+          "recall_ci": [
+            0.7501,
+            0.762
+          ],
+          "fpr_ci": [
+            0.0318,
+            0.0368
+          ],
+          "indicative": false
+        }
+      }
+    }
+  },
+  "rf_feature_importance_top10": [
+    [
+      "num_subdomains",
+      0.2722
+    ],
+    [
+      "url_len",
+      0.1655
+    ],
+    [
+      "num_digits",
+      0.1467
+    ],
+    [
+      "risky_tld",
+      0.0845
+    ],
+    [
+      "num_dots",
+      0.0832
+    ],
+    [
+      "num_slash",
+      0.0793
+    ],
+    [
+      "path_len",
+      0.0758
+    ],
+    [
+      "host_len",
+      0.055
+    ],
+    [
+      "num_hyphens",
+      0.0233
+    ],
+    [
+      "cred_kw",
+      0.0095
+    ]
+  ],
+  "extra_datasets": {
+    "test_tranco.csv": {
+      "logistic_regression": {
+        "n": 990,
+        "n_pos": 0,
+        "n_neg": 990,
+        "TP": 0,
+        "FP": 10,
+        "TN": 980,
+        "FN": 0,
+        "accuracy": 0.9899,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0101,
+        "precision_ci": [
+          0.0,
+          0.2775
+        ],
+        "recall_ci": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci": [
+          0.0055,
+          0.0185
+        ],
+        "indicative": true
+      },
+      "random_forest": {
+        "n": 990,
+        "n_pos": 0,
+        "n_neg": 990,
+        "TP": 0,
+        "FP": 9,
+        "TN": 981,
+        "FN": 0,
+        "accuracy": 0.9909,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0091,
+        "precision_ci": [
+          0.0,
+          0.2991
+        ],
+        "recall_ci": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci": [
+          0.0048,
+          0.0172
+        ],
+        "indicative": true
+      }
+    },
+    "hard_negatives.csv": {
+      "logistic_regression": {
+        "n": 73,
+        "n_pos": 0,
+        "n_neg": 73,
+        "TP": 0,
+        "FP": 30,
+        "TN": 43,
+        "FN": 0,
+        "accuracy": 0.589,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.411,
+        "precision_ci": [
+          0.0,
+          0.1135
+        ],
+        "recall_ci": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci": [
+          0.3053,
+          0.5255
+        ],
+        "indicative": true
+      },
+      "random_forest": {
+        "n": 73,
+        "n_pos": 0,
+        "n_neg": 73,
+        "TP": 0,
+        "FP": 27,
+        "TN": 46,
+        "FN": 0,
+        "accuracy": 0.6301,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.3699,
+        "precision_ci": [
+          0.0,
+          0.1246
+        ],
+        "recall_ci": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci": [
+          0.2682,
+          0.4845
+        ],
+        "indicative": true
+      }
+    },
+    "external_test.csv": {
+      "logistic_regression": {
+        "n": 120000,
+        "n_pos": 60000,
+        "n_neg": 60000,
+        "TP": 51747,
+        "FP": 55726,
+        "TN": 4274,
+        "FN": 8253,
+        "accuracy": 0.4668,
+        "precision": 0.4815,
+        "recall": 0.8625,
+        "f1": 0.618,
+        "fpr": 0.9288,
+        "precision_ci": [
+          0.4785,
+          0.4845
+        ],
+        "recall_ci": [
+          0.8597,
+          0.8652
+        ],
+        "fpr_ci": [
+          0.9267,
+          0.9308
+        ],
+        "indicative": false
+      },
+      "random_forest": {
+        "n": 120000,
+        "n_pos": 60000,
+        "n_neg": 60000,
+        "TP": 51464,
+        "FP": 55594,
+        "TN": 4406,
+        "FN": 8536,
+        "accuracy": 0.4656,
+        "precision": 0.4807,
+        "recall": 0.8577,
+        "f1": 0.6161,
+        "fpr": 0.9266,
+        "precision_ci": [
+          0.4777,
+          0.4837
+        ],
+        "recall_ci": [
+          0.8549,
+          0.8605
+        ],
+        "fpr_ci": [
+          0.9245,
+          0.9286
+        ],
+        "indicative": false
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ from app.db.database import get_db
 from app.deps import get_owner_id, scan_rate_limit
 from app.models.check import Check
 from app.schemas.check import CheckRequest, CheckResponse, SignalsSummary
-from app.services import detector, layered, preferences
+from app.services import detector, layered, preferences, storage
 from app.services.detector import InvalidUrlError
 
 router = APIRouter(prefix="/api/checks", tags=["checks"])
@@ -156,6 +156,42 @@ def list_checks(
     stmt = stmt.limit(limit)
     rows = db.execute(stmt).scalars().all()
     return [_to_response(r) for r in rows]
+
+
+@router.post("/export", status_code=status.HTTP_201_CREATED)
+def export_history_report(
+    db: Session = Depends(get_db),
+    owner_id: str = Depends(get_owner_id),
+) -> dict:
+    """Ekspor riwayat pemeriksaan perangkat ini ke Neon Object Storage."""
+    if not storage.is_configured():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Object storage belum dikonfigurasi.",
+        )
+    rows = (
+        db.execute(
+            select(Check)
+            .where(Check.owner_id == owner_id)
+            .order_by(Check.created_at.desc())
+            .limit(100)
+        )
+        .scalars()
+        .all()
+    )
+    items = [_to_response(r).model_dump(mode="json") for r in rows]
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    key = f"reports/{owner_id}/{ts}.json"
+    uploaded = storage.upload_json_report(
+        key,
+        {
+            "owner_id": owner_id,
+            "exported_at": datetime.now(timezone.utc).isoformat(),
+            "count": len(items),
+            "checks": items,
+        },
+    )
+    return {**uploaded, "count": len(items)}
 
 
 @router.get("/{check_id}", response_model=CheckResponse)

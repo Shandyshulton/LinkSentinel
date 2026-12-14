@@ -18,7 +18,8 @@ from app.config import settings  # noqa: E402
 
 
 def _dsn() -> str:
-    return settings.database_url.replace("postgresql+psycopg://", "postgresql://")
+    raw = settings.database_url_unpooled or settings.database_url
+    return raw.replace("postgresql+psycopg://", "postgresql://")
 
 
 def _table_exists(cur: psycopg.Cursor, table: str) -> bool:

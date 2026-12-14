@@ -1,12 +1,30 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BACKEND_DIR = Path(__file__).resolve().parent.parent
+_ROOT_DIR = _BACKEND_DIR.parent
 
 
 class Settings(BaseSettings):
-    """Konfigurasi aplikasi, dibaca dari environment / file .env."""
+    """Konfigurasi aplikasi, dibaca dari environment / file .env & .env.local."""
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=(str(_BACKEND_DIR / ".env"), str(_ROOT_DIR / ".env.local")),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     database_url: str = "postgresql+psycopg://postgres:@localhost:5433/linksentinel"
+    # Koneksi direct (non-pooler) untuk migrasi skema (best practice Neon).
+    database_url_unpooled: str = ""
+
+    # Neon Object Storage (S3-compatible, path-style + SigV4).
+    aws_access_key_id: str = ""
+    aws_secret_access_key: str = ""
+    aws_endpoint_url_s3: str = ""
+    aws_region: str = "ap-southeast-1"
+    neon_storage_bucket: str = "uploads"
 
     # Daftar origin frontend yang diizinkan CORS, dipisah koma.
     # Contoh produksi: "https://linksentinel.vercel.app,http://localhost:5173"
